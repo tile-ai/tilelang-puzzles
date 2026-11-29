@@ -81,9 +81,6 @@ Inputs:
 Output:
     C: Tensor([N,], T.float16)  # output tensor
 
-Output:
-    C: [N,]  # output tensor
-
 Definition:
     for i in range(N):
         C[i] = max(0, A[i] * B[i])
@@ -131,7 +128,7 @@ allocated when you declare local variables within a kernel.
 
 Our previous implementation loads data directly from A and B and stores the result to C, where A, B,
 and C are all passed as global memory pointers. This is inefficient because it requires accessing
-global memory for every single element. You can use print_source_code() to inspect the generated
+global memory for every single element. You can use show_source() to inspect the generated
 CUDA code.
 
 Here, we consider using registers to optimize the kernel. The key idea is to copy multiple data
@@ -180,11 +177,11 @@ def run_mul_relu_1d_mem():
 
     print("Naive TL Implementation: ")
     tl_mul_relu_kernel = tl_mul_relu_1d.compile(N=N, BLOCK_N=BLOCK_N)
-    tl_mul_relu_kernel.print_source_code()
+    tl_mul_relu_kernel.show_source()
 
     print("Optimized Version")
     tl_mul_relu_kernel_opt = tl_mul_relu_1d_mem.compile(N=N, BLOCK_N=BLOCK_N)
-    tl_mul_relu_kernel_opt.print_source_code()
+    tl_mul_relu_kernel_opt.show_source()
 
     test_puzzle(tl_mul_relu_1d_mem, ref_mul_relu_1d, {"N": N, "BLOCK_N": BLOCK_N})
     bench_puzzle(

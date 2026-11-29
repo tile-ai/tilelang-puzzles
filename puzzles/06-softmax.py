@@ -44,7 +44,7 @@ Inputs:
     M: int   # size of the tensor. 1 <= M <= 16384
 
 Output:
-    B: Tensor([N, M], float16)  # output tensor
+    B: Tensor([N, M], float32)  # output tensor
 
 Intermediates:
     MAX: float32  # max value of each row
